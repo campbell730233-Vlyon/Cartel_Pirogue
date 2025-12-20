@@ -171,8 +171,18 @@ As part of five decades of French ethnographic research, this exhibition piece b
         // Show typing indicator
         const loadingDiv = document.createElement('div');
         loadingDiv.classList.add('message', 'bot');
-        loadingDiv.textContent = '...';
         loadingDiv.id = 'loading-msg';
+
+        const typingIndicator = document.createElement('div');
+        typingIndicator.classList.add('typing-indicator');
+
+        for (let i = 0; i < 3; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('typing-dot');
+            typingIndicator.appendChild(dot);
+        }
+
+        loadingDiv.appendChild(typingIndicator);
         chatMessages.appendChild(loadingDiv);
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
@@ -187,6 +197,16 @@ As part of five decades of French ethnographic research, this exhibition piece b
         userInput.disabled = false;
         userInput.focus();
     }
+
+    // Suggestion Chips Logic
+    const suggestionChips = document.querySelectorAll('.suggestion-chip');
+    suggestionChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            const question = chip.getAttribute('data-question');
+            userInput.value = question;
+            handleUserMessage();
+        });
+    });
 
     // Event Listeners
     sendBtn.addEventListener('click', handleUserMessage);

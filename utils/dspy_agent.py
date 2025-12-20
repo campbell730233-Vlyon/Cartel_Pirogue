@@ -1,7 +1,8 @@
-import dspy 
+import dspy
+import os 
 from data.maquette import maquette_info
 
-lm = dspy.LM("openai/gpt-4o-mini", api_key="YOUR_API_KEY")
+lm = dspy.LM("openai/gpt-4o-mini", api_key=os.environ.get("OPENAI_API_KEY"))
 dspy.configure(lm=lm)
 
 class CollectionAgent(dspy.Signature):
