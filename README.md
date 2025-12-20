@@ -2,6 +2,8 @@
 
 # Cartel Pirogue – Guide muséal IA
 
+https://campbell730233-vlyon.github.io/Cartel_Pirogue/
+
 ## 📖 Présentation
 
 **Cartel Pirogue** est un dispositif numérique interactif fondé sur l’intelligence artificielle, conçu comme **cartel augmenté** pour le **Musée du quai Branly – Jacques Chirac**.
