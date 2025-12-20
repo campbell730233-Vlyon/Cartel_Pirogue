@@ -1,8 +1,5 @@
-// Embedded API Key to avoid module loading issues and force update
-const p1 = 'sk-proj-CYU940OOPTRzTvZWo2Uhw4yONzZY';
-const p2 = 'hY7UN7CcfxS6jy5OwrGcLf9tvrBof5BOkZjlygmTyEF7WfT3BlbkFJ';
-const p3 = 'ysyk6c3tm4hAdHmxDkB4N3Ri8_gbCGLjKvFl4R8lXHAB5hPALlKiHSLTSu8OGx60QkgBWCde0A';
-const apiKey = p1 + p2 + p3;
+// Cloudflare Worker Proxy URL
+const PROXY_URL = "https://old-field-3655.campbell730233.workers.dev/chat";
 
 document.addEventListener('DOMContentLoaded', () => {
     const chatMessages = document.getElementById('chatMessages');
@@ -103,36 +100,29 @@ As part of five decades of French ethnographic research, this exhibition piece b
     `;
 
     async function getAgentResponse(userMessage) {
-        const url = 'https://api.openai.com/v1/chat/completions';
-
-        const data = {
-            model: "gpt-4o-mini",
+        const payload = {
             messages: [
                 { role: "system", content: SYSTEM_PROMPT },
                 { role: "user", content: userMessage }
-            ],
-            temperature: 0.7
+            ]
         };
 
         try {
-            const response = await fetch(url, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${apiKey}`
-                },
-                body: JSON.stringify(data)
+            const response = await fetch(PROXY_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
             });
 
             if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
+                const errText = await response.text().catch(() => "");
+                throw new Error(`HTTP ${response.status}: ${errText}`);
             }
 
             const result = await response.json();
-            return result.choices[0].message.content;
-
+            return result.choices?.[0]?.message?.content ?? "（沒有取得回覆）";
         } catch (error) {
-            console.error('Error calling OpenAI API:', error);
+            console.error("Proxy/OpenAI error:", error);
             return "Désolé, je ne peux pas accéder aux informations pour le moment. Veuillez réessayer plus tard.";
         }
     }
@@ -152,11 +142,6 @@ As part of five decades of French ethnographic research, this exhibition piece b
     }
 
     async function handleUserMessage() {
-        if (!apiKey) {
-            console.error('API_KEY is not defined.');
-            addMessage("Erreur : Clé API manquante.", 'bot');
-            return;
-        }
         const text = userInput.value.trim();
         if (!text) return;
 
