@@ -2,6 +2,7 @@
 
 # Cartel Pirogue – Guide muséal IA
 
+Site interactive:
 https://campbell730233-vlyon.github.io/Cartel_Pirogue/
 
 ## 📖 Présentation
