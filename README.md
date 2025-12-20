@@ -1,40 +1,52 @@
-# Cartel Pirogue - AI Museum Guide
 
-## 📖 About
-**Cartel Pirogue** is an interactive, AI-powered digital exhibit guide designed for the **Musée du Quai Branly**. It specifically enhances the visitor experience for the **Yami (Tao) Canoe Model** ("peikavangan"), an artifact from Taiwan.
 
-Unlike traditional static placards, this project features a **conversational AI agent** that acts as a virtual museum guide. Visitors can ask questions naturally in French or Traditional Chinese and receive accurate, culturally rich explanations about the canoe's history, construction, and the Yami people's maritime traditions.
+# Cartel Pirogue – Guide muséal IA
 
-## ✨ Features
-- **Interactive Chat Interface**: A clean, glassmorphism-styled chat UI integrated directly into the exhibit page.
-- **AI-Powered Responses**: Uses **GPT-4o-mini** to provide dynamic, context-aware answers based on curated ethnographic data.
-- **Multi-Language Support**: Automatically detects and responds in the user's language (Français / 正體中文).
-- **Suggestion Chips**: Quick-start questions to help visitors explore key topics (Origin, Usage, Material).
-- **Secure Architecture**: API keys are protected using a serverless backend proxy, ensuring security even on public deployments.
+## 📖 Présentation
 
-## 🛠️ Tech Stack
-- **Frontend**: HTML5, CSS3 (Glassmorphism), Vanilla JavaScript (ES6 Modules).
-- **Backend / Security**: **Cloudflare Workers** (Serverless Proxy) to securely handle OpenAI API requests.
-- **AI Model**: OpenAI **GPT-4o-mini**.
-- **Hosting**: GitHub Pages.
+**Cartel Pirogue** est un dispositif numérique interactif fondé sur l’intelligence artificielle, conçu comme **cartel augmenté** pour le **Musée du quai Branly – Jacques Chirac**.
+Le projet est dédié au **modèle de pirogue des Yami (Tao)** (*peikavangan*), originaire de Taïwan.
 
-## 🚀 How it Works
-1. **Frontend**: The static site is hosted on GitHub Pages. When a user asks a question, `main.js` sends the request to the secure backend.
-2. **Backend Proxy**: A Cloudflare Worker intercepts the request, attaches the private `OPENAI_API_KEY`, and forwards it to OpenAI.
-3. **Response**: The AI generates a response based on the "System Prompt" containing detailed exhibit information, which is then streamed back to the user.
+Contrairement aux cartels traditionnels statiques, Cartel Pirogue propose un **agent conversationnel** jouant le rôle de **guide virtuel de musée**. Les visiteurs peuvent poser des questions librement en **français** ou en **chinois traditionnel**, et recevoir des réponses précises, contextualisées et respectueuses des savoirs culturels liés à la pirogue, à sa fabrication et aux traditions maritimes des Yami.
 
-## 📂 Project Structure
+## ✨ Fonctionnalités
+
+* **Interface de discussion interactive** : UI épurée inspirée du *glassmorphism*, intégrée directement à la page de l’exposition.
+* **Réponses générées par IA** : Exploitation du modèle **GPT-4o-mini** pour fournir des explications dynamiques fondées sur des données ethnographiques sélectionnées.
+* **Support multilingue** : Détection automatique de la langue et réponse en français ou en chinois traditionnel (正體中文).
+* **Suggestions de questions** : *Suggestion chips* facilitant l’exploration (origine, usages, matériaux).
+* **Architecture sécurisée** : Les clés API sont protégées via un proxy serverless, garantissant la sécurité même en déploiement public.
+
+## 🛠️ Pile technologique
+
+* **Frontend** : HTML5, CSS3 (Glassmorphism), JavaScript Vanilla (modules ES6).
+* **Backend / Sécurité** : **Cloudflare Workers** (proxy serverless) pour la gestion sécurisée des requêtes vers l’API OpenAI.
+* **Modèle IA** : OpenAI **GPT-4o-mini**.
+* **Hébergement** : GitHub Pages.
+
+## 🚀 Fonctionnement
+
+1. **Frontend** : Le site statique est hébergé sur GitHub Pages. Lorsqu’un utilisateur pose une question, le script `main.js` transmet la requête au backend sécurisé.
+2. **Proxy backend** : Un Cloudflare Worker intercepte la requête, y ajoute la clé privée `OPENAI_API_KEY`, puis la relaie vers l’API OpenAI.
+3. **Réponse** : Le modèle génère une réponse à partir d’un *system prompt* intégrant les informations de l’objet muséal ; la réponse est ensuite renvoyée au client.
+
+## 📂 Structure du projet
+
 ```
 Cartel_Pirogue/
-├── index.html      # Main entry point
-├── style.css       # Styling (Animations, Ocean background, Chat UI)
-├── main.js         # Frontend logic & API communication
-├── images/         # Asset folder (Canoe images, icons)
-└── README.md       # Project documentation
+├── index.html      # Point d’entrée principal
+├── style.css       # Styles (animations, fond océan, interface de chat)
+├── main.js         # Logique frontend & communication API
+├── images/         # Ressources visuelles (pirogue, icônes)
+└── README.md       # Documentation du projet
 ```
 
-## 🔒 Security Note
-This project uses a **Backend-for-Frontend (BFF)** pattern. The OpenAI API Key is **never** exposed in the client-side code. All API calls are routed through a secured Cloudflare Worker.
+## 🔒 Note de sécurité
+
+Ce projet adopte une architecture **Backend-for-Frontend (BFF)**.
+La clé API OpenAI n’est **jamais exposée côté client**. Toutes les requêtes transitent par un **Cloudflare Worker sécurisé**, garantissant la protection des identifiants et la conformité aux bonnes pratiques de déploiement public.
 
 ---
-*Created by [Campbell730233]*
+
+
+
