@@ -1,5 +1,8 @@
-import dspy
-import os 
+import dspy 
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 from data.maquette import maquette_info
 
 lm = dspy.LM("openai/gpt-4o-mini", api_key=os.environ.get("OPENAI_API_KEY"))
