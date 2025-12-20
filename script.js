@@ -1,4 +1,4 @@
-// API key is now handled securely by the Vercel backend
+import apiKey from './config.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     const chatMessages = document.getElementById('chatMessages');
@@ -98,26 +98,26 @@ As part of five decades of French ethnographic research, this exhibition piece b
     </exhibit_info>
     `;
 
-
-
-    // Use Vercel backend proxy for API calls
-
     async function getAgentResponse(userMessage) {
-        // Use relative URL for the API endpoint (works on Vercel)
-        const url = '/api/chat';
+        const url = 'https://api.openai.com/v1/chat/completions';
 
-        const messages = [
-            { role: "system", content: SYSTEM_PROMPT },
-            { role: "user", content: userMessage }
-        ];
+        const data = {
+            model: "gpt-4o-mini",
+            messages: [
+                { role: "system", content: SYSTEM_PROMPT },
+                { role: "user", content: userMessage }
+            ],
+            temperature: 0.7
+        };
 
         try {
             const response = await fetch(url, {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${apiKey}`
                 },
-                body: JSON.stringify({ messages })
+                body: JSON.stringify(data)
             });
 
             if (!response.ok) {
@@ -128,7 +128,7 @@ As part of five decades of French ethnographic research, this exhibition piece b
             return result.choices[0].message.content;
 
         } catch (error) {
-            console.error('Error calling API:', error);
+            console.error('Error calling OpenAI API:', error);
             return "Désolé, je ne peux pas accéder aux informations pour le moment. Veuillez réessayer plus tard.";
         }
     }
@@ -148,13 +148,18 @@ As part of five decades of French ethnographic research, this exhibition piece b
     }
 
     async function handleUserMessage() {
+        if (!apiKey) {
+            console.error('API_KEY is not defined.');
+            addMessage("Erreur : Clé API manquante.", 'bot');
+            return;
+        }
         const text = userInput.value.trim();
         if (!text) return;
 
         // Add user message
         addMessage(text, 'user');
         userInput.value = '';
-        userInput.disabled = true; // Disable input while waiting
+        userInput.disabled = true;
 
         // Show typing indicator
         const loadingDiv = document.createElement('div');
