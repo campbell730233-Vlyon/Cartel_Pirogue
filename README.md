@@ -14,9 +14,9 @@ Contrairement aux cartels traditionnels statiques, Cartel Pirogue propose un **a
 
 ## ✨ Fonctionnalités
 
-* **Interface de discussion interactive** : UI épurée inspirée du *glassmorphism*, intégrée directement à la page de l’exposition.
+* **Interface de discussion interactive** : UI épurée inspirée de la mer, signifie la vie du peuple Yami ne quite jamais la mer. Intégrée directement à la page de l’exposition.
 * **Réponses générées par IA** : Exploitation du modèle **GPT-4o-mini** pour fournir des explications dynamiques fondées sur des données ethnographiques sélectionnées.
-* **Support multilingue** : Détection automatique de la langue et réponse en français ou en chinois traditionnel (正體中文).
+* **Support multilingue** : Détection automatique de la langue et réponse en français ou en chinois traditionnel (繁體中文）.
 * **Suggestions de questions** : *Suggestion chips* facilitant l’exploration (origine, usages, matériaux).
 * **Architecture sécurisée** : Les clés API sont protégées via un proxy serverless, garantissant la sécurité même en déploiement public.
 
