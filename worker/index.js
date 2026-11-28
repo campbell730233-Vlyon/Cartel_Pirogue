@@ -10,7 +10,7 @@ const ALLOWED_ORIGINS = [
 
 const GEMINI_URL =
   "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
-const MODEL = "gemini-2.5-flash";
+const MODEL = "gemini-3.8-flash";
 
 function corsHeaders(origin) {
   return {
@@ -39,14 +39,27 @@ export default {
       return new Response("Bad request", { status: 400, headers: cors });
     }
 
-    const upstream = await fetch(GEMINI_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${env.GEMINI_API_KEY}`,
-      },
-      body: JSON.stringify({ model: MODEL, messages, max_tokens: 800 }),
-    });
+    if (!env.GEMINI_API_KEY) {
+      return new Response(
+        JSON.stringify({ error: "GEMINI_API_KEY is not set in Worker Settings → Variables and Secrets" }),
+        { status: 500, headers: { ...cors, "Content-Type": "application/json" } }
+      );
+    }
+
+    // Retry when Gemini is temporarily overloaded (503) or rate-limited (429).
+    let upstream;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      upstream = await fetch(GEMINI_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${env.GEMINI_API_KEY}`,
+        },
+        body: JSON.stringify({ model: MODEL, messages, max_tokens: 800 }),
+      });
+      if (upstream.status !== 503 && upstream.status !== 429) break;
+      await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
+    }
 
     return new Response(upstream.body, {
       status: upstream.status,
