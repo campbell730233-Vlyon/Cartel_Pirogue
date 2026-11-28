@@ -55,7 +55,8 @@ export default {
           "Content-Type": "application/json",
           Authorization: `Bearer ${env.GEMINI_API_KEY}`,
         },
-        body: JSON.stringify({ model: MODEL, messages, max_tokens: 800 }),
+        // "minimal" = skip most internal thinking → much faster answers for simple Q&A.
+        body: JSON.stringify({ model: MODEL, messages, max_tokens: 800, reasoning_effort: "minimal" }),
       });
       if (upstream.status !== 503 && upstream.status !== 429) break;
       await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
