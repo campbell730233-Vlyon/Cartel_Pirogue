@@ -3,3 +3,8 @@
 node_modules/
 .gemini/
 .env
+
+# Secrets — never commit
+config.js
+.dev.vars
+*.key
